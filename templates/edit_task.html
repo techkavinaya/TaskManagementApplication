@@ -1,0 +1,50 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Task | TaskFlow{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <div class="form-card">
+
+        <h1>Update Your Task</h1>
+        <p>Make changes to your existing task.</p>
+
+        <form method="POST">
+
+            <label>Task Title</label>
+            <input type="text" name="title"
+                   value="{{ task.title }}" required>
+
+            <label>Description</label>
+            <textarea name="description"
+                      rows="4">{{ task.description or '' }}</textarea>
+
+            <label>Due Date</label>
+            <input type="date" name="due_date"
+                   value="{{ task.due_date.isoformat() if task.due_date else '' }}">
+
+            <label>Status</label>
+            <select name="status">
+                <option value="Pending" {% if task.status == 'Pending' %}selected{% endif %}>Pending</option>
+                <option value="In Progress" {% if task.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                <option value="Completed" {% if task.status == 'Completed' %}selected{% endif %}>Completed</option>
+            </select>
+
+            <button type="submit" class="auth-btn">
+                Update Task
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('dashboard') }}" class="back-link">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
